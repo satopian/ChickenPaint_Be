@@ -39,10 +39,6 @@ import CPColorSlider from "./CPColorSlider.js";
 
 import EventEmitter from "wolfy87-eventemitter";
 
-/**
- * @this {any}
- */
-
 export default class CPColorSwatch extends EventEmitter {
   constructor(initialColor, initialAlpha, containerElement) {
     super();

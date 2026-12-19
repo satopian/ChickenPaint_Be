@@ -50,10 +50,6 @@ function fileAPIsSupported() {
   return window.File && window.FileReader && window.FileList && window.Blob;
 }
 
-/**
- * @this {any}
- */
-
 export default class CPSwatchesPalette extends CPPalette {
   /**
    * @param {import('../ChickenPaint.js').default} controller

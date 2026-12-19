@@ -33,8 +33,6 @@ import EventEmitter from "wolfy87-eventemitter";
 
 /**
  * @param vertical boolean
- * @this {any}
- *
  */
 export default class CPScrollbar extends EventEmitter {
   constructor(vertical) {

@@ -41,10 +41,6 @@ import CPTexturePalette from "./CPTexturePalette.js";
 import CPSwatchesPalette from "./CPSwatchesPalette.js";
 import { _ } from "../languages/lang.js";
 
-/**
- * @this {any}
- */
-
 export default class CPPaletteManager extends EventEmitter {
   constructor(cpController) {
     super();
@@ -153,11 +149,13 @@ export default class CPPaletteManager extends EventEmitter {
       const paletteDdeselectButton =
         paletteElement.querySelector(".deselectButton");
       const iconColor = "rgb(49, 130, 216)";
-      if (!(
-        menuDeselectIcon &&
-        paletteDeselectIcon instanceof HTMLElement &&
-        paletteDdeselectButton instanceof HTMLElement
-      )) {
+      if (
+        !(
+          menuDeselectIcon &&
+          paletteDeselectIcon instanceof HTMLElement &&
+          paletteDdeselectButton instanceof HTMLElement
+        )
+      ) {
         return;
       }
       if (!cpController.artwork.getSelection().isEmpty()) {

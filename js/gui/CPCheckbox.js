@@ -31,10 +31,6 @@
 
 import EventEmitter from "wolfy87-eventemitter";
 
-/**
- * @this {any}
- */
-
 export default class CPCheckbox extends EventEmitter {
   constructor(state, title) {
     super();

@@ -36,10 +36,6 @@ import ChickenPaint from "../ChickenPaint.js";
 
 import { _ } from "../languages/lang.js";
 
-/**
- * @this {any}
- */
-
 export default class CPToolPalette extends CPPalette {
   constructor(cpController) {
     super(cpController, "tool", "Tools");

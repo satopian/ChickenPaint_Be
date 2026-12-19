@@ -37,10 +37,6 @@ import CPMainMenu from "./CPMainMenu.js";
 
 import EventEmitter from "wolfy87-eventemitter";
 
-/**
- * @this {any}
- */
-
 export default class CPMainGUI extends EventEmitter {
   /**
    * @param {import('../ChickenPaint.js').default} controller

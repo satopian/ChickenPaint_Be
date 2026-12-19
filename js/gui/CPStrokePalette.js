@@ -33,10 +33,6 @@ import CPPalette from "./CPPalette.js";
 import CPBrushInfo from "../engine/CPBrushInfo.js";
 import { _ } from "../languages/lang.js";
 
-/**
- * @this {any}
- */
-
 export default class CPStrokePalette extends CPPalette {
   constructor(cpController) {
     super(cpController, "stroke", "Stroke");

@@ -33,10 +33,6 @@ import * as bootstrap from "bootstrap/dist/js/bootstrap.bundle.min.js";
 import EventEmitter from "wolfy87-eventemitter";
 import { _ } from "../languages/lang.js";
 
-/**
- * @this {any}
- */
-
 export default class CPSendDialog extends EventEmitter {
   /**
    * @param {import('../ChickenPaint.js').default} controller

@@ -34,7 +34,6 @@ import { _ } from "../languages/lang.js";
 
 /**
  * A simple slider control.
- * @this {any}
  */
 
 export default class CPSlider extends EventEmitter {
@@ -42,7 +41,7 @@ export default class CPSlider extends EventEmitter {
    * スライダー
    * @param {number} minValue スライダーの最小値
    * @param {number} maxValue スライダーの最大値
-   * @param {boolean} centerMode 中央値を基準に、現在値との差分をバーで描画するモード（true時はexpModeは使用されない）
+   * @param {boolean} [centerMode] 中央値を基準に、現在値との差分をバーで描画するモード（true時はexpModeは使用されない）
    * @param {boolean} [expMode] 値がboundaryValue（5）以下の範囲は均等目盛り、それを超える範囲は指数的な目盛りでバー位置を計算するモード
    * @param {number} [defaultWidth] スライダーのデフォルト幅（未指定時155px）
    * @param {number} [expModeFactor] 低い値の時にスライダーの動作を細やかにする係数
@@ -51,7 +50,7 @@ export default class CPSlider extends EventEmitter {
   constructor(
     minValue,
     maxValue,
-    centerMode,
+    centerMode = false,
     expMode = false,
     defaultWidth = 0,
     expModeFactor = 0,
