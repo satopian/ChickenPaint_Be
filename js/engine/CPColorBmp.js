@@ -2263,7 +2263,7 @@ export default class CPColorBmp extends CPBitmap {
   /**
    * Create from a loaded HTML Image object
    *
-   * @param {any} image
+   * @param {HTMLImageElement} image
    */
   static createFromImage(image) {
     var imageCanvas = createCanvas(image.width, image.height),

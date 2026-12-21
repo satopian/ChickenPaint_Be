@@ -62,6 +62,11 @@ export default class CPImageLayer extends CPLayer {
      */
     this.imageThumbnail = null;
   }
+  /**
+   * @param {CPColorBmp} image
+   * @param {string} name
+   * @returns
+   */
   static createFromImage(image, name) {
     let result = new CPImageLayer(0, 0, name);
 
