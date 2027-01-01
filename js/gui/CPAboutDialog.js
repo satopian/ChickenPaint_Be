@@ -89,11 +89,17 @@ Includes these MIT-licensed libraries:
     Includes the <a target="_blank" href="https://github.com/101arrowz/fflate" rel="noopener">fflate</a> library
     Copyright (c) 2023 Arjun Barrett  
 
+    Includes the <a target="_blank" href="https://github.com/pieroxy/lz-string" rel="noopener">lz-string</a> library
+    Copyright (c) 2013 Pieroxy pieroxy@pieroxy.net  
+
     Includes the <a target="_blank" href="https://github.com/madrobby/keymaster" rel="noopener">keymaster.js</a> library
     Copyright (c) 2011-2013 Thomas Fuchs
 
     Includes the <a target="_blank" href="https://benalman.com/projects/jquery-throttle-debounce-plugin/" rel="noopener">jQuery throttle-debounce</a> library
     Copyright (c) 2010 "Cowboy" Ben Alman
+
+    Includes the <a target="_blank" href="https://github.com/Agamnentzar/ag-psd" rel="noopener">ag-psd</a> library
+    Copyright (c) 2016 Agamnentzar
 
     Includes the <a target="_blank" href="https://github.com/ckknight/random-js/" rel="noopener">random-js</a> library
     Copyright (c) Cameron Knight
