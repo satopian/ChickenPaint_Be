@@ -11,7 +11,7 @@ import CPLayerGroup from "./CPLayerGroup.js";
 import CPBlend from "./CPBlend.js";
 
 /** CPBlend.LM_* の値の順に並べた、ag-psdの合成モード名 */
-const PSD_BLEND_MODES = [
+export const PSD_BLEND_MODES = [
   "normal", // LM_NORMAL
   "multiply", // LM_MULTIPLY (旧乗算)
   "linear dodge", // LM_ADD
@@ -139,7 +139,7 @@ function convertLayer(layer, rotation) {
 }
 
 /**
- * アートワークをPSD形式に変換する (書き出し専用)
+ * アートワークをPSD形式に変換する
  *
  * @param {import('./CPArtwork.js').default} artwork
  * @param {number} [rotation] - キャンバスの回転 (時計回りに90度単位、0..3)
@@ -153,8 +153,10 @@ export function save(artwork, rotation = 0) {
     throw new Error("Failed to get the composite image.");
   }
 
+  // レイヤーに対応していないソフトが表示する統合画像
   const composite = rotatedCopy(fusion, rotation);
 
+  // ag-psdのcompress(ZIP圧縮)は指定しない。CLIP STUDIOで真っ黒になる
   return writePsdUint8Array(
     /** @type {any} */ ({
       width: composite.width,
@@ -164,9 +166,5 @@ export function save(artwork, rotation = 0) {
         .getLayersRoot()
         .layers.map((layer) => convertLayer(layer, rotation)),
     }),
-    {
-      generateThumbnail: false,
-      // compress: true,
-    },
   );
 }

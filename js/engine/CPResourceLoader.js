@@ -10,6 +10,7 @@
 
 import { load as chiLoad } from "./CPChibiFile.js";
 import { isNeoPch, loadNeoPch } from "./CPNeoPch2Layers.js";
+import { load as psdLoad, isPsd } from "./CPPsdLoader.js";
 import CPArtwork from "./CPArtwork.js";
 import CPColorBmp from "./CPColorBmp.js";
 import CPImageLayer from "./CPImageLayer.js";
@@ -113,7 +114,10 @@ export default class CPResourceLoader extends EventEmitter {
           }
 
         case "layers":
-          // NEOのPCHも loadChibiFileUrl で受け付ける
+          // NEOのPCHとPSDも loadChibiFileUrl で受け付ける
+          if (isPsd(resourceData)) {
+            return new Promise((resolve) => resolve(psdLoad(resourceData)));
+          }
           return isNeoPch(resourceData)
             ? loadNeoPch(resourceData)
             : chiLoad(resourceData);

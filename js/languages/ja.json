@@ -1,9 +1,9 @@
 {
   "File": "ファイル",
   "Export as PNG": "PNGでダウンロード",
-  "Export as PSD": "PSDでダウンロード",
   "Save the PNG image, CHI project file, and swatches file together as a ZIP package.": "画像と固有形式ファイルをZIPでダウンロードします。",
   "Export as ZIP": "ZIPでダウンロード",
+  "Export as PSD": "PSDでダウンロード",
   "Backup to browser storage": "バックアップをブラウザに保存",
   "Saved to your browser's storage.": "ブラウザに保存しました。",
   "Save the current drawing to the browser's local database.": "現在の画像をブラウザのローカルデータベースに保存します。",
