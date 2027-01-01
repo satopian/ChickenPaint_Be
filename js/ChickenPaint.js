@@ -36,6 +36,7 @@ import CPResourceSaver from "./engine/CPResourceSaver.js";
 import { CPGetChiAutosaveFromDB } from "./engine/CPChiAutosaveDB.js";
 import { CPClearChiAutosaveFromDB } from "./engine/CPChiAutosaveDB.js";
 import { load as chiLoad } from "./engine/CPChibiFile.js";
+import { downloadPsd } from "./engine/CPPsdSaver.js";
 
 import CPSplashScreen from "./gui/CPSplashScreen.js";
 
@@ -1125,6 +1126,14 @@ export default class ChickenPaint extends EventEmitter {
           return options.allowDownload !== false;
         },
         modifies: { document: true },
+      },
+      CPExportAsPSD: {
+        action: function () {
+          downloadPsd(that.getArtwork(), canvas.getRotation90());
+        },
+        isSupported: function () {
+          return options.allowDownload !== false;
+        },
       },
       CPSaveDB: {
         action: function () {

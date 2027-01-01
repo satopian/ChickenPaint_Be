@@ -38,19 +38,14 @@ const MENU_ENTRIES = [
     mnemonic: "F",
     children: [
       {
-        name: "Export as png",
+        name: "Export as PNG",
         action: "CPExportAsPNG",
         mnemonic: "S",
         shortcut: "ctrl+s",
       },
       {
-        name: "Export as zip",
-        action: "CPExportAsZIP",
-        title: _(
-          "Save the PNG image, CHI project file, and swatches file together as a ZIP package.",
-        ),
-        mnemonic: "S",
-        shortcut: "shift+alt+s",
+        name: "Export as PSD",
+        action: "CPExportAsPSD",
       },
       {
         name: "-",

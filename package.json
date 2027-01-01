@@ -25,6 +25,7 @@
   },
   "dependencies": {
     "@parcel/watcher": "^2.5.0",
+    "ag-psd": "^34.4.6",
     "bootstrap": "^5.3.3",
     "fflate": "^0.8.2",
     "file-saver": "^2.0.5",
