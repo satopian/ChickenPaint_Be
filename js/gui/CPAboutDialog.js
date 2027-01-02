@@ -104,13 +104,6 @@ Includes these MIT-licensed libraries:
     Includes the <a target="_blank" href="https://github.com/ckknight/random-js/" rel="noopener">random-js</a> library
     Copyright (c) Cameron Knight
 
-    Includes the <a target="_blank" href="https://github.com/Stuk/jszip/" rel="noopener">JSZip</a> library
-    Copyright (c) 2009-2016
-    Stuart Knightley,
-    David Duponchel,
-    Franz Buchinger,
-    António Afonso
-
     Includes the <a href="https://getbootstrap.com/" target="_blank" rel="noopener">Bootstrap</a> library
     Copyright (c) 2011-2025 <a href="https://github.com/twbs/bootstrap/blob/main/LICENSE" target="_blank" rel="noopener">The Bootstrap Authors</a>
 

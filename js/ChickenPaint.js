@@ -337,7 +337,7 @@ export default class ChickenPaint extends EventEmitter {
    * @param {CPArtwork} [options.artwork]
    * @param {Number} [options.canvasWidth]
    * @param {Number} [options.canvasHeight]
-   *
+   * @param {string} [options.postAsPsd]
    */
   constructor(options) {
     super();
@@ -1117,16 +1117,6 @@ export default class ChickenPaint extends EventEmitter {
         },
         modifies: { document: true },
       },
-      CPExportAsZIP: {
-        action: function () {
-          const saveUrl = options.saveUrl || false;
-          saveDrawing({ zip: true, saveUrl: saveUrl });
-        },
-        isSupported: function () {
-          return options.allowDownload !== false;
-        },
-        modifies: { document: true },
-      },
       CPExportAsPSD: {
         action: function () {
           downloadPsd(that.getArtwork(), canvas.getRotation90());
@@ -1592,7 +1582,7 @@ export default class ChickenPaint extends EventEmitter {
         if (savedbFromMenu) {
           saver.save({ savedb: true, savedbFromMenu: true });
         } else {
-          saver.save();
+          saver.save({ postAsPsd: options.postAsPsd === "true" });
         }
       });
 

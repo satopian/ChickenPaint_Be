@@ -145,7 +145,7 @@ function convertLayer(layer, rotation) {
  * @param {number} [rotation] - キャンバスの回転 (時計回りに90度単位、0..3)
  * @returns {Uint8Array}
  */
-export function save(artwork, rotation = 0) {
+export function save(artwork, rotation = 0, useCompress = false) {
   // 他のソフトのプレビュー用の統合画像
   const fusion = artwork.fusionLayers().getImageData();
 
@@ -156,7 +156,6 @@ export function save(artwork, rotation = 0) {
   // レイヤーに対応していないソフトが表示する統合画像
   const composite = rotatedCopy(fusion, rotation);
 
-  // ag-psdのcompress(ZIP圧縮)は指定しない。CLIP STUDIOで真っ黒になる
   return writePsdUint8Array(
     /** @type {any} */ ({
       width: composite.width,
@@ -166,5 +165,9 @@ export function save(artwork, rotation = 0) {
         .getLayersRoot()
         .layers.map((layer) => convertLayer(layer, rotation)),
     }),
+    {
+      compress: useCompress, // ZIP圧縮を使用
+      trimImageData: true, // 透明な余白を切り詰める
+    },
   );
 }

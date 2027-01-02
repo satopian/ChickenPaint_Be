@@ -29,7 +29,6 @@
     "bootstrap": "^5.3.3",
     "fflate": "^0.8.2",
     "file-saver": "^2.0.5",
-    "jszip": "^3.10.1",
     "lz-string": "^1.5.0",
     "random-js": "^2.1.0",
     "wolfy87-eventemitter": "^5.2.9"

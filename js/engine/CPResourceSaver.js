@@ -12,9 +12,9 @@ import { save as chiSave } from "./CPChibiFile.js";
 import AdobeColorTable from "../util/AdobeColorTable.js";
 import EventEmitter from "wolfy87-eventemitter";
 import FileSaver from "file-saver";
-import JSZip from "jszip";
 import { CPPutChiAutosaveToDB } from "./CPChiAutosaveDB.js";
 import { CPClearChiAutosaveFromDB } from "./CPChiAutosaveDB.js";
+import { save as psdSave } from "./CPPsdFile.js";
 import { _ } from "../languages/lang.js";
 
 /**
@@ -206,6 +206,21 @@ export default class CPResourceSaver extends EventEmitter {
     }
 
     /**
+     * 投稿用の圧縮PSDを作る
+     */
+    async function serializePsd() {
+      // 重い処理の前に、画面を描き直す時間を作る
+      await new Promise((resolve) => setTimeout(resolve, 50));
+
+      const bytes = psdSave(options.artwork, options.rotation, true);
+      const blob = new Blob([/** @type {any} */ (bytes)], {
+        type: "image/vnd.adobe.photoshop",
+      });
+
+      return { bytes: blob };
+    }
+
+    /**
      * Begin saving the data provided in the constructor. Returns immediately, and fires these events to report the
      * saving progress:
      *
@@ -214,16 +229,17 @@ export default class CPResourceSaver extends EventEmitter {
      * savingFailure(error)     - When saving fails, along with a string error message to display to the user.
      * savingComplete()         - When saving completes succesfully
      * @param {object} [save_options]
-     * @param {boolean} [save_options.zip]
      * @param {boolean} [save_options.saveUrl]
      * @param {boolean} [save_options.savedb]
      * @param {boolean} [save_options.savedbFromMenu]
+     * @param {boolean} [save_options.postAsPsd] - PSD形式でレイヤー情報を投稿する
+     * @returns {void}
      */
     this.save = function (save_options = {}) {
-      const zip = save_options.zip ?? false;
       const saveUrl = save_options.saveUrl ?? false;
       const savedb = save_options.savedb ?? false;
       const savedbFromMenu = save_options.savedbFromMenu ?? false;
+      const postAsPsd = save_options.postAsPsd ?? false;
 
       let flat = null;
       let flatBlob = null;
@@ -237,14 +253,14 @@ export default class CPResourceSaver extends EventEmitter {
       }
       flat = null; // Don't need this any more
 
-      var serializeLayers;
-
-      serializeLayers = chiSave(options.artwork, {
-        savedb: savedb,
-      });
+      // 投稿でPSDを指定した時はPSD、それ以外はchi
+      /** @type {Promise<any>} */
+      const serializeLayers = postAsPsd
+        ? serializePsd()
+        : chiSave(options.artwork, { savedb: savedb });
 
       serializeLayers
-        .then(function (chibiResult) {
+        .then(function (layerResult) {
           if (cancelled) {
             alert(_("Saving cancelled.")); // 取消されたことをユーザーに通知
             return;
@@ -277,10 +293,18 @@ export default class CPResourceSaver extends EventEmitter {
             formData.append("picture", flatBlob);
             flatBlob = null;
 
-            if (chibiResult) {
-              formData.append("chibifileFormat", chibiResult.version);
-              formData.append("chibifile", chibiResult.bytes);
-              chibiResult = /** @type {any} */ (null);
+            if (layerResult && postAsPsd) {
+              // PSDで投稿
+              formData.append("psd", layerResult.bytes);
+              layerResult = /** @type {any} */ (null);
+
+              // PSDは回転済みなので、開く時の回転は不要
+              formData.append("rotation", "0");
+            } else if (layerResult) {
+              // chiで投稿
+              formData.append("chibifileFormat", layerResult.version);
+              formData.append("chibifile", layerResult.bytes);
+              layerResult = /** @type {any} */ (null);
 
               // Layers will need to be rotated upon opening
               formData.append("rotation", "" + options.rotation);
@@ -311,11 +335,9 @@ export default class CPResourceSaver extends EventEmitter {
               CPClearChiAutosaveFromDB();
             }
 
-            if (zip) {
-              saveFilesAsZip(saveFilename, flatBlob, chibiResult, swatchesBlob);
-            } else if (savedb) {
-              // chibiResult.bytes（画像）と swatchesBlob（パレット）をセットで保存
-              CPPutChiAutosaveToDB(chibiResult.bytes, swatchesBlob);
+            if (savedb) {
+              // layerResult.bytes（画像）と swatchesBlob（パレット）をセットで保存
+              CPPutChiAutosaveToDB(layerResult.bytes, swatchesBlob);
               if (savedbFromMenu) {
                 that.emitEvent("savingComplete");
               }
@@ -327,36 +349,6 @@ export default class CPResourceSaver extends EventEmitter {
         .catch(function (e) {
           that.emitEvent("savingFailure");
         });
-    };
-
-    /**
-     * 複数のファイル（PNG、chi、スウォッチ）を ZIP にまとめて保存する。
-     *
-     * @async
-     * @param {string} saveFilename - 保存時の基本ファイル名（拡張子なし）。
-     * @param {Blob} flatBlob - 平坦化された PNG データの Blob。
-     * @param {{ bytes: Blob, version: string } | null} chibiResult - chi ファイルデータとバージョン情報。存在しない場合は null。
-     * @param {Blob | null} swatchesBlob - スウォッチデータ（.aco）の Blob。存在しない場合は null。
-     * @returns {Promise<void>} ZIP ファイルの生成と保存が完了する Promise。
-     */
-    async function saveFilesAsZip(
-      saveFilename,
-      flatBlob,
-      chibiResult,
-      swatchesBlob,
-    ) {
-      const zip = new JSZip();
-
-      zip.file(`${saveFilename}.png`, flatBlob);
-      if (chibiResult) zip.file(`${saveFilename}.chi`, chibiResult.bytes);
-      if (swatchesBlob) zip.file(`${saveFilename}.aco`, swatchesBlob);
-
-      const content = await zip.generateAsync({ type: "blob" });
-      FileSaver.saveAs(content, `${saveFilename}.zip`);
-    }
-
-    this.cancel = function () {
-      cancelled = true;
     };
   }
 }
