@@ -49,15 +49,6 @@ const MENU_ENTRIES = [
         shortcut: "ctrl+shift+s",
       },
       {
-        name: "Export as ZIP",
-        action: "CPExportAsZIP",
-        title: _(
-          "Save the PNG image, CHI project file, and swatches file together as a ZIP package.",
-        ),
-        mnemonic: "S",
-        shortcut: "shift+alt+s",
-      },
-      {
         name: "-",
       },
       {
